@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="es">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Resumen Unidad 1 – Lógica (Partes 1 a 4)</title>
+	<style>
+		:root { --fg: #111; --bg: #fff; --muted: #555; --accent: #0b5fff; }
+		html, body { background: var(--bg); color: var(--fg); font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji"; }
+		main { max-width: 900px; margin: 2rem auto; padding: 0 1.25rem; }
+		h1, h2, h3 { line-height: 1.25; margin: 1.5rem 0 0.75rem; }
+		p { line-height: 1.7; margin: 0.6rem 0; }
+		ul { margin: 0.5rem 0 1rem 1.2rem; }
+		li { margin: 0.25rem 0; }
+		code { background: #f5f7fb; padding: 0.1rem 0.35rem; border-radius: 4px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+		hr { border: none; border-top: 1px solid #e5e7eb; margin: 1.5rem 0; }
+		.small { color: var(--muted); font-size: 0.95rem; }
+		@media print {
+			main { max-width: none; margin: 0; padding: 0; }
+			a { color: black; text-decoration: none; }
+		}
+	</style>
+</head>
+<body>
+	<main>
+		<h1>Resumen Unidad 1 – Lógica (Partes 1 a 4)</h1>
+		<p class="small"><strong>Objetivo</strong>: sintetizar los contenidos de Lógica Proposicional y de Primer Orden (unaria y binaria), más herramientas de razonamiento y métodos de demostración, con ejemplos y leyes clave.</p>
+
+		<h3>1) Lógica Proposicional (Parte 1)</h3>
+		<ul>
+			<li><strong>Proposición</strong>: oración con valor de verdad (V/F). Variables: <code>p, q, r, ...</code>.</li>
+			<li><strong>Conectivos</strong> y lectura habitual:
+				<ul>
+					<li><strong>Negación</strong>: <code>¬p</code> (“no p”).</li>
+					<li><strong>Conjunción</strong>: <code>p ∧ q</code> (“p y q”).</li>
+					<li><strong>Disyunción incl.</strong>: <code>p ∨ q</code> (“p o q”).</li>
+					<li><strong>Disyunción excl.</strong>: <code>p ⊻ q</code> (“o p o q, pero no ambos”).</li>
+					<li><strong>Condicional</strong>: <code>p → q</code> (“si p, entonces q”). Antecedente: p; consecuente: q.</li>
+					<li><strong>Bicondicional</strong>: <code>p ↔ q</code> (“p si y solo si q”).</li>
+				</ul>
+			</li>
+			<li><strong>Tablas de verdad</strong> (condiciones clave):
+				<ul>
+					<li><code>¬p</code> es V cuando <code>p</code> es F.</li>
+					<li><code>p ∧ q</code> es V solo si ambos son V.</li>
+					<li><code>p ∨ q</code> es F solo si ambos son F.</li>
+					<li><code>p ⊻ q</code> es V si exactamente uno es V.</li>
+					<li><code>p → q</code> es F solo si <code>p</code> es V y <code>q</code> es F.</li>
+					<li><code>p ↔ q</code> es V si <code>p</code> y <code>q</code> tienen el mismo valor.</li>
+				</ul>
+			</li>
+			<li><strong>Fórmulas complejas</strong>: construir y evaluar por partes (ayudan los paréntesis).</li>
+			<li><strong>Formación de WFF</strong> (bien formadas): si A y B son fórmulas, también lo son <code>¬A</code>, <code>A ∨ B</code>, <code>A ∧ B</code>, <code>A → B</code>, <code>A ↔ B</code>.</li>
+			<li><strong>Precedencia</strong> (de mayor a menor): <code>¬</code> &gt; <code>∨, ∧, ⊻</code> &gt; <code>→</code> &gt; <code>↔</code>.</li>
+			<li><strong>Clases semánticas</strong>:
+				<ul>
+					<li><strong>Tautología</strong>: siempre V.</li>
+					<li><strong>Contradicción</strong>: siempre F.</li>
+					<li><strong>Contingencia</strong>: a veces V, a veces F.</li>
+				</ul>
+			</li>
+		</ul>
+
+		<h3>2) Equivalencia y Consecuencia Lógica (Parte 2)</h3>
+		<ul>
+			<li><strong>Equivalencia lógica</strong>: <code>A ⇔ B</code> si <code>A ↔ B</code> es tautología. Ej.: <code>p ↔ q ⇔ (p → q) ∧ (q → p)</code>.</li>
+			<li><strong>Leyes de equivalencia</strong> (uso “doble mano”):
+				<ul>
+					<li><strong>Asociativa</strong>: <code>(A ∧ B) ∧ C ⇔ A ∧ (B ∧ C)</code>; <code>(A ∨ B) ∨ C ⇔ A ∨ (B ∨ C)</code>.</li>
+					<li><strong>Conmutativa</strong>: <code>A ∧ B ⇔ B ∧ A</code>; <code>A ∨ B ⇔ B ∨ A</code>.</li>
+					<li><strong>Distributiva</strong>: <code>A ∧ (B ∨ C) ⇔ (A ∧ B) ∨ (A ∧ C)</code>; <code>A ∨ (B ∧ C) ⇔ (A ∨ B) ∧ (A ∨ C)</code>.</li>
+					<li><strong>Doble negación</strong>: <code>¬(¬A) ⇔ A</code>.</li>
+					<li><strong>Constantes</strong>: <code>¬V ⇔ F</code>; <code>¬F ⇔ V</code>.</li>
+					<li><strong>De Morgan</strong>: <code>¬(A ∧ B) ⇔ ¬A ∨ ¬B</code>; <code>¬(A ∨ B) ⇔ ¬A ∧ ¬B</code>.</li>
+					<li><strong>Idempotencia</strong>: <code>A ∧ A ⇔ A</code>; <code>A ∨ A ⇔ A</code>.</li>
+					<li><strong>Identidad</strong>: <code>A ∧ V ⇔ A</code>; <code>A ∨ F ⇔ A</code>.</li>
+					<li><strong>Dominación</strong>: <code>A ∧ F ⇔ F</code>; <code>A ∨ V ⇔ V</code>.</li>
+					<li><strong>Complementación</strong>: <code>A ∧ ¬A ⇔ F</code>; <code>A ∨ ¬A ⇔ V</code>.</li>
+					<li><strong>Absorción</strong>: <code>A ∧ (A ∨ B) ⇔ A</code>; <code>A ∨ (A ∧ B) ⇔ A</code>.</li>
+					<li><strong>Definición condicional</strong>: <code>(A → B) ⇔ ¬A ∨ B</code>.</li>
+					<li><strong>Negación condicional</strong>: <code>¬(A → B) ⇔ A ∧ ¬B</code>.</li>
+					<li><strong>Contrarrecíproco</strong>: <code>(A → B) ⇔ (¬B → ¬A)</code>.</li>
+					<li><strong>Definición bicondicional</strong>: <code>A ↔ B ⇔ (A → B) ∧ (B → A)</code>.</li>
+					<li><strong>Disyunción excl.</strong>: <code>A ⩡ B ⇔ (A ∨ B) ∧ ¬(A ∧ B) ⇔ (A ∧ ¬B) ∨ (B ∧ ¬A)</code>.</li>
+				</ul>
+			</li>
+			<li><strong>Consecuencia lógica</strong>: <code>A ⇒ B</code> si cada vez que <code>A</code> es V, <code>B</code> es V; equivalentemente, <code>A → B</code> es tautología.</li>
+			<li><strong>Reglas de consecuencia</strong> (uso “mano única”):
+				<ul>
+					<li>Simplificación: <code>(A ∧ B) ⇒ A</code> y <code>(A ∧ B) ⇒ B</code>.</li>
+					<li>Adición: <code>A ⇒ (A ∨ B)</code>, <code>B ⇒ (A ∨ B)</code>.</li>
+					<li>Modus Ponens: <code>(A → B) ∧ A ⇒ B</code>.</li>
+					<li>Modus Tollens: <code>(A → B) ∧ ¬B ⇒ ¬A</code>.</li>
+					<li>Silogismo hipotético: <code>(A → B) ∧ (B → C) ⇒ (A → C)</code>.</li>
+					<li>Silogismo disyuntivo: <code>(A ∨ B) ∧ ¬A ⇒ B</code>.</li>
+					<li>Transitividad del bicondicional: <code>(A ↔ B) ∧ (B ↔ C) ⇒ (A ↔ C)</code>.</li>
+				</ul>
+			</li>
+			<li><strong>Uso correcto</strong>: no aplicar reglas de consecuencia dentro del antecedente de un condicional ni dentro de <code>¬A</code> o <code>A ↔ B</code>. Aplicar de “afuera hacia adentro”.</li>
+			<li><strong>Razonamientos y validez</strong>: un razonamiento es válido si <code>(p1 ∧ ... ∧ pn) ⇒ C</code> (condicional asociado es tautología). Métodos: leyes lógicas y derivaciones.</li>
+		</ul>
+
+		<h3>3) Conjuntos y Lógica de Primer Orden – Unaria (Parte 3)</h3>
+		<ul>
+			<li><strong>Conjuntos</strong>: pertenencia <code>∈</code>, subconjunto <code>⊆</code>, igualdad, conjunto vacío <code>∅</code>.</li>
+			<li><strong>Predicados unarios</strong>: <code>p(x)</code>, <code>q(x)</code>; requieren un <strong>Universal</strong> <code>U</code>.</li>
+			<li><strong>Conjunto de verdad</strong> de <code>p(x)</code>: <code>CV(p) ⊆ U</code> (puede ser <code>U</code>, <code>∅</code> o propio).</li>
+			<li><strong>Cuantificadores</strong>:
+				<ul>
+					<li>Universal <code>∀x: p(x)</code>.</li>
+					<li>Existencial <code>∃x: p(x)</code>.</li>
+				</ul>
+			</li>
+			<li><strong>Valor de verdad</strong> según <code>CV(p)</code>:
+				<ul>
+					<li>Si <code>CV = U</code>: <code>v(∀x: p(x)) = V</code> y <code>v(∃x: p(x)) = V</code>.</li>
+					<li>Si <code>CV = ∅</code>: <code>v(∀x: p(x)) = F</code> y <code>v(∃x: p(x)) = F</code>.</li>
+					<li>Si <code>CV ≠ U</code> y <code>CV ≠ ∅</code>: <code>v(∀x: p(x)) = F</code> y <code>v(∃x: p(x)) = V</code>.</li>
+				</ul>
+			</li>
+			<li><strong>Negación de cuantificadores</strong>: <code>¬(∀x: p(x)) ⇔ ∃x: ¬p(x)</code>; <code>¬(∃x: p(x)) ⇔ ∀x: ¬p(x)</code>.</li>
+			<li><strong>Equivalencias útiles (FO)</strong>:
+				<ul>
+					<li>Universal/conjunción: <code>∀x: (p(x) ∧ q(x)) ⇔ (∀x: p(x)) ∧ (∀x: q(x))</code>.</li>
+					<li>Existencial/disyunción: <code>∃x: (p(x) ∨ q(x)) ⇔ (∃x: p(x)) ∨ (∃x: q(x))</code>.</li>
+				</ul>
+			</li>
+			<li><strong>Reglas de consecuencia (FO)</strong>:
+				<ul>
+					<li>Universal→constante: <code>∀x: A[x] ⇒ A[a]</code>.</li>
+					<li>Universal→variable: <code>∀x: A[x] ⇒ A[y]</code> (si <code>y</code> no está cuantificada dentro de <code>A</code>).</li>
+					<li>Generalización: <code>A[x] ⇒ ∀x: A[x]</code>.</li>
+					<li>Testigo: <code>∃x: A[x] ⇒ A[a]</code> (a nueva constante).</li>
+					<li>Existencial (introducción): <code>A[a] ⇒ ∃x: A[x]</code>.</li>
+				</ul>
+			</li>
+			<li><strong>Demostraciones típicas</strong>: combinar leyes proposicionales + leyes FO + reglas de consecuencia para obtener conclusiones cuantificadas.</li>
+		</ul>
+
+		<h3>4) Predicados Binarios y Cuantificación Múltiple (Parte 4)</h3>
+		<ul>
+			<li><strong>Par ordenado</strong>: <code>(a, b)</code> (importa el orden). En general, <code>(a, b) ≠ (b, a)</code>.</li>
+			<li><strong>Producto cartesiano</strong>: <code>A × B = { (a, b) / a ∈ A ∧ b ∈ B }</code>. Cardinal finito: <code>|A × B| = |A| · |B|</code>.</li>
+			<li><strong>Predicados binarios</strong>: <code>p(x, y)</code>; <code>CV(p) ⊆ U × U</code>.</li>
+			<li><strong>Cuantificación doble</strong> y lectura:
+				<ul>
+					<li><code>∀x ∀y: p(x, y)</code>: todos los pares de <code>U × U</code> satisfacen <code>p</code>.</li>
+					<li><code>∃x ∃y: p(x, y)</code>: existe algún par que satisface <code>p</code>.</li>
+					<li><code>∀x ∃y: p(x, y)</code>: para cada x, existe (tal vez distinto) y que satisface <code>p</code>.</li>
+					<li><code>∃y ∀x: p(x, y)</code>: existe un mismo y que funciona para todo x.</li>
+				</ul>
+			</li>
+			<li><strong>Conmutatividad</strong>:
+				<ul>
+					<li>Cuantificadores iguales conmutan: <code>∀x ∀y A ⇔ ∀y ∀x A</code>; <code>∃x ∃y A ⇔ ∃y ∃x A</code>.</li>
+					<li>Distintos no conmutan en general: <code>∀x ∃y A ⇎ ∃y ∀x A</code>.</li>
+				</ul>
+			</li>
+			<li><strong>Criterios de verdad</strong> con binarios (vía CV):
+				<ul>
+					<li><code>v(∀x ∀y: p) = V</code> si <code>CV(p) = U × U</code>.</li>
+					<li><code>v(∃x ∃y: p) = V</code> si <code>CV(p) ≠ ∅</code>.</li>
+					<li><code>v(∀x ∃y: p) = V</code> si para cada <code>x</code> hay al menos un <code>y</code> con <code>(x, y) ∈ CV(p)</code>.</li>
+					<li><code>v(∃y ∀x: p) = V</code> si existe un mismo <code>y</code> que funciona para todos los <code>x</code>.</li>
+				</ul>
+			</li>
+		</ul>
+
+		<h3>5) Lenguaje Simbólico y Teoremas</h3>
+		<ul>
+			<li><strong>Modelado simbólico</strong> de enunciados matemáticos con cuantificadores y predicados.</li>
+			<li><strong>Teorema</strong>: <code>H ⇒ T</code> (hipótesis ⇒ tesis). Relacionados: recíproco <code>T ⇒ H</code>, contrarrecíproco <code>¬T ⇒ ¬H</code>, contrario <code>¬H ⇒ ¬T</code>.</li>
+			<li><strong>Métodos de demostración</strong>:
+				<ul>
+					<li>Directo: desde <code>H</code>, por definiciones, axiomas, leyes y teoremas, llegar a <code>T</code>.</li>
+					<li>Indirecto (contrarrecíproco): demostrar <code>¬T ⇒ ¬H</code> usando <code>(A → B) ⇔ (¬B → ¬A)</code>.</li>
+					<li>Por el absurdo: suponer <code>H</code> y <code>¬T</code>, derivar contradicción; concluir <code>T</code>.</li>
+				</ul>
+			</li>
+			<li><strong>Refutación</strong>: contraejemplo con antecedente V y consecuente F.</li>
+		</ul>
+
+		<h3>6) Procedimientos prácticos (guía rápida)</h3>
+		<ul>
+			<li><strong>Tablas de verdad</strong>: evaluar conectivos y fórmulas complejas; filas: <code>2^n</code> para n variables.</li>
+			<li><strong>Clasificación</strong>: decidir si una fórmula es tautología, contradicción o contingencia.</li>
+			<li><strong>Equivalencias</strong>: transformar fórmulas usando el cuadro de leyes para simplificar o demostrar <code>⇔</code>.</li>
+			<li><strong>Consecuencia proposicional</strong>: encadenar con reglas (MP, MT, silogismos, etc.).</li>
+			<li><strong>Derivaciones</strong>: numerar premisas, derivar líneas intermedias con leyes de equivalencia/consecuencia hasta la conclusión.</li>
+			<li><strong>Conjuntos de verdad</strong> (unario/binario): construir <code>CV</code> sobre <code>U</code> o <code>U × U</code> para cuantificadores.</li>
+			<li><strong>Cuantificadores</strong>: dominar <code>¬∀ ⇔ ∃¬</code>, <code>¬∃ ⇔ ∀¬</code>; universal/conjunción y existencial/disyunción.</li>
+			<li><strong>FO Consecuencia</strong>: usar universal→constante/variable, testigo, generalización y existencial cuando corresponda.</li>
+		</ul>
+
+		<h3>7) Ejemplos tipo (destilados)</h3>
+		<ul>
+			<li><code>p → q</code> es F solo si <code>p</code>=V y <code>q</code>=F.</li>
+			<li><code>¬(p ∧ q) ⇔ ¬p ∨ ¬q</code> (De Morgan). <code>¬(p ∨ q) ⇔ ¬p ∧ ¬q</code>.</li>
+			<li><code>(p → r) ⇒ ((p ∧ q) → r)</code> (consecuencia verdadera; su condicional es tautológico).</li>
+			<li><code>p → (q → r) ⇔ (p ∧ q) → r</code> (equivalencia por definiciones + álgebra booleana).</li>
+			<li><code>¬∃x (p(x) ∧ q(x)) ⇔ ∀x (p(x) → ¬q(x))</code> (FO, negación + De Morgan + <code>→</code>).</li>
+			<li>En binarios, para <code>∀x ∀y: q(x,y) → r(x,y)</code> basta probar <code>CV(q) ⊆ CV(r)</code>.</li>
+		</ul>
+
+		<hr>
+		<p class="small">Este resumen reúne definiciones, leyes, reglas y métodos de las Partes 1–4, con criterios operativos para resolver ejercicios de tablas de verdad, equivalencias, consecuencias lógicas y cuantificadores (unarios y binarios), además de pautas para demostraciones matemáticas.</p>
+	</main>
+</body>
+</html> 
